@@ -1,6 +1,6 @@
 {
-	"hash_combinado": "eb790a52195d8ceb63c63d739e6b94e777978c54cbea72421eab02f628732c2e",
-	"fecha": "2026-05-10T12:41:45.377355+00:00",
+	"hash_combinado": "45989c58b8f7725c168847579b5aa47e3fffce4b8d500dd382c281d8fdaca60b",
+	"fecha": "2026-12-12T22:18:47.936435+00:00",
 	"complemento": "GestorDePomodoros",
 	"idiomas_locale": [
 		"ar",
@@ -10,6 +10,7 @@
 		"uk"
 	],
 	"idiomas_doc": [
+		"ar",
 		"en",
 		"es",
 		"pt_BR",
