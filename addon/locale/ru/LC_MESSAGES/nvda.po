@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GestorDePomodoros 1.19\n"
-"POT-Creation-Date: 2025-09-28 08:39+0300\n"
+"Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
+"POT-Creation-Date: 2026-12-12 23:10+0100\n"
 "PO-Revision-Date: 2026-01-15 16:59+0300\n"
 "Last-Translator: nvda.ru\n"
 "Language-Team: Russian translation team <nvda.ru>, Danil Kostenkov "
@@ -19,31 +20,31 @@ msgstr ""
 "X-Poedit-SearchPath-1: addon\n"
 "X-Poedit-SearchPath-2: addon/globalPlugins\n"
 
-#: addon/globalPlugins/GestorDePomodoros.py:74
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:73
 msgid "Ciclo completado. Iniciando descanso largo."
 msgstr "Цикл завершён. Начинаем длительный перерыв."
 
-#: addon/globalPlugins/GestorDePomodoros.py:78
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:77
 msgid "Ciclo completado. Iniciando descanso."
 msgstr "Цикл завершён. Начинаем перерыв."
 
-#: addon/globalPlugins/GestorDePomodoros.py:86
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:85
 msgid "Descanso largo finalizado. Iniciando nuevo ciclo."
 msgstr "Длительный перерыв завершён. Начинаем новый цикл."
 
-#: addon/globalPlugins/GestorDePomodoros.py:89
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:88
 msgid "Descanso finalizado. Iniciando nuevo ciclo."
 msgstr "Перерыв завершён. Начинаем новый цикл."
 
-#: addon/globalPlugins/GestorDePomodoros.py:94
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:93
 msgid "El pomodoro no está activo."
 msgstr "Цикл Помидора не запущен."
 
-#: addon/globalPlugins/GestorDePomodoros.py:97
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:96
 msgid "El pomodoro está pausado."
 msgstr "Цикл Помидора приостановлен."
 
-#: addon/globalPlugins/GestorDePomodoros.py:103
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:102
 #, python-brace-format
 msgid ""
 "Descanso en progreso. Tiempo restante: {minutes} minutos y {seconds} "
@@ -51,56 +52,90 @@ msgid ""
 msgstr ""
 "Перерыв продолжается. Оставшееся время: {minutes} минут и {seconds} секунд."
 
-#: addon/globalPlugins/GestorDePomodoros.py:106
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:104
 #, python-brace-format
 msgid ""
 "Ciclo en progreso. Tiempo restante: {minutes} minutos y {seconds} segundos."
 msgstr ""
 "Цикл продолжается. Оставшееся время: {minutes} минут и {seconds} секунд."
 
-#: addon/globalPlugins/GestorDePomodoros.py:140
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:150
 msgid "Inicia o pausa el Pomodoro"
 msgstr "Запускает или приостанавливает цикл Помидора"
 
-#: addon/globalPlugins/GestorDePomodoros.py:140
-#: addon/globalPlugins/GestorDePomodoros.py:156
-#: addon/globalPlugins/GestorDePomodoros.py:160
+#. Translators: Title of the add-on category in the NVDA settings dialog.
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:150
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:166
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:170
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:19
 msgid "Gestor de pomodoros"
 msgstr "Управление временем методом помидора"
 
-#: addon/globalPlugins/GestorDePomodoros.py:148
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:158
 msgid "Pomodoro iniciado."
 msgstr "Цикл Помидора запущен."
 
-#: addon/globalPlugins/GestorDePomodoros.py:151
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:161
 msgid "Pomodoro reanudado."
 msgstr "Цикл Помидора возобновлён."
 
-#: addon/globalPlugins/GestorDePomodoros.py:154
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:164
 msgid "Pomodoro pausado."
 msgstr "Цикл Помидора приостановлен."
 
-#: addon/globalPlugins/GestorDePomodoros.py:156
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:166
 msgid "Reporta el estado del Pomodoro"
 msgstr "Сообщает состояние цикла Помидора"
 
-#: addon/globalPlugins/GestorDePomodoros.py:160
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:170
 msgid "Detiene el Pomodoro"
 msgstr "Останавливает цикл Помидора"
 
-#: addon/globalPlugins/GestorDePomodoros.py:164
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:174
 msgid "Pomodoro detenido."
 msgstr "Цикл Помидора остановлен."
 
-#: addon/globalPlugins/GestorDePomodoros.py:166
+#: addon\globalPlugins\GestorDePomodoros\__init__.py:176
 msgid "No hay ningún pomodoro activo."
 msgstr "Нет активного цикла Помидора."
 
-#: addon/installTasks.py:23
+#. Translators: Label of a setting in the add-on settings panel.
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:25
+msgid "Duración del ciclo (minutos):"
+msgstr "Длительность цикла (минуты):"
+
+#. Translators: Label of a setting in the add-on settings panel.
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:27
+msgid "Ciclos antes del descanso largo:"
+msgstr "Циклов до длительного перерыва:"
+
+#. Translators: Label of a setting in the add-on settings panel.
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:29
+msgid "Duración del descanso corto (minutos):"
+msgstr "Длительность короткого перерыва (минуты):"
+
+#. Translators: Label of a setting in the add-on settings panel.
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:31
+msgid "Duración del descanso largo (minutos):"
+msgstr "Длительность длительного перерыва (минуты):"
+
+#. Translators: Label of the button that restores the default settings.
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:44
+msgid "&Restablecer valores por defecto"
+msgstr "&Восстановить значения по умолчанию"
+
+#. Translators: Reported after pressing the restore defaults button.
+#: addon\globalPlugins\GestorDePomodoros\panelOpciones.py:52
+msgid "Valores por defecto restablecidos."
+msgstr "Значения по умолчанию восстановлены."
+
+#. Translators: The title of the dialog requesting donations from users.
+#: addon\installTasks.py:23
 msgid "Por favor, dona"
 msgstr "Пожалуйста, сделайте пожертвование"
 
-#: addon/installTasks.py:26
+#. Translators: The text of the donate dialog
+#: addon\installTasks.py:26
 msgid ""
 "Gestor de Pomodoros - complemento gratuito para NVDA.\n"
 "Puedes hacer una donación a Jesús Pavón Abián para ayudar en el desarrollo "
@@ -114,10 +149,15 @@ msgstr ""
 "Хотите сделать пожертвование прямо сейчас? Для совершения транзакции вы "
 "будете перенаправлены на сайт PayPal."
 
+#. Add-on summary, usually the user visible name of the addon.
+#. Translators: Summary for this add-on
+#. to be shown on installation and add-on information found in Add-ons Manager.
 #: buildVars.py:23
 msgid "Gestor de Pomodoros"
 msgstr "Gestor de Pomodoros (Управление временем методом Помидора)"
 
+#. Add-on description
+#. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
 #: buildVars.py:26
 msgid ""
 "Complemento que permite gestionar ciclos Pomodoros.\n"

@@ -48,7 +48,7 @@ def md2html(source, dest):
 	# Optimization: build resulting HTML text in one go instead of writing parts separately.
 	docText = "\n".join([
 		"<!DOCTYPE html>",
-		"<html lang=\"%s\">" % lang,
+		"<html lang=\"%s\"%s>" % (lang, " dir=\"rtl\"" if lang == "ar" else ""),
 		"<head>",
 		"<meta charset=\"UTF-8\">"
 		"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",

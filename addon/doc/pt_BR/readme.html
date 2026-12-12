@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>Gestor de Pomodoros 1.22</title>
+<title>Gestor de Pomodoros 2.0</title>
 </head>
 <body>
 <h1>Gerenciador de Pomodoros para NVDA</h1>
@@ -14,11 +14,26 @@ Este complemento é ideal para usuários que desejam melhorar a produtividade e 
 <h2>Como Funciona</h2>
 <p>Uma vez ativado, o complemento permite iniciar, pausar, retomar ou parar o cronômetro Pomodoro usando atalhos de teclado específicos.<br />
 Além disso, fornece feedback auditivo e verbal no início e no final de cada sessão de trabalho ou descanso.<br />
-O complemento gerencia automaticamente os ciclos de trabalho e descanso, incluindo pausas longas após cada quatro ciclos de trabalho concluídos.</p>
+O complemento gerencia automaticamente os ciclos de trabalho e descanso, incluindo uma pausa longa após um número definido de ciclos concluídos (quatro por padrão).</p>
+<h3>Configurações</h3>
+<p>No menu do NVDA, em Preferências, Configurações, na categoria Gestor de Pomodoros, é possível configurar:</p>
+<ul>
+<li>Duração do ciclo (25 minutos por padrão).</li>
+<li>Ciclos antes do descanso longo (4 por padrão).</li>
+<li>Duração do descanso curto (5 minutos por padrão).</li>
+<li>Duração do descanso longo (15 minutos por padrão).</li>
+</ul>
+<p>O botão "Restaurar valores padrão" recupera esses valores; eles são salvos ao pressionar OK ou Aplicar. Se você alterar as configurações com um Pomodoro em andamento, o ciclo ou descanso atual não muda: os novos valores valem a partir do seguinte.</p>
+<p><strong>Importante:</strong> para que as configurações sejam mantidas após reiniciar o NVDA, é necessário salvar a configuração do NVDA. Pressione NVDA+control+c ou ative a opção "Salvar configuração ao sair" nas configurações gerais do NVDA.</p>
 <h3>Atalhos de Teclado</h3>
 <p>Os atalhos de teclado devem ser atribuídos a partir da opção <strong>Gestos de Entrada</strong> no menu <strong>Preferências</strong> do NVDA.<br />
 As opções podem ser encontradas na categoria <strong>Gerenciador de Pomodoros</strong>.</p>
 <h2>Registro de Alterações</h2>
+<h3>2.0</h3>
+<ul>
+<li>Novo painel nas configurações do NVDA: duração do ciclo, ciclos antes do descanso longo e duração dos descansos, com botão para restaurar os valores padrão.</li>
+<li>Corrigido: pausar e retomar durante um descanso reiniciava o descanso.</li>
+</ul>
 <h3>1.16</h3>
 <ul>
 <li>Adicionada compatibilidade com a versão NVDA 2025.1.</li>

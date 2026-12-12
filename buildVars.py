@@ -26,7 +26,7 @@ addon_info = {
 	"addon_description": _("""Complemento que permite gestionar ciclos Pomodoros.
 Útil para estudiantes o trabajadores que necesitan ayuda para dispersarse menos o prestar más atención a sus tareas."""),
 	# version
-	"addon_version": "1.24",
+	"addon_version": "2.0",
 	# Author(s)
 	"addon_author": "Jesús Pavón Abián <galorasd@gmail.com>",
 	# URL for the add-on documentation support
@@ -57,7 +57,7 @@ addon_info = {
 # pythonSources = ["addon/globalPlugins/*.py"]
 # For more information on SCons Glob expressions please take a look at:
 # https://scons.org/doc/production/HTML/scons-user/apd.html
-pythonSources = ["addon/globalPlugins/*.py","addon/*.py"]
+pythonSources = ["addon/globalPlugins/*.py","addon/globalPlugins/*/*.py","addon/*.py"]
 
 # Files that contain strings for translation. Usually your python sources
 i18nSources = pythonSources + ["buildVars.py"]

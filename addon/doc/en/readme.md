@@ -6,12 +6,28 @@
 
 ## How It Works
 
-Once activated, the add-on allows users to start, pause, resume, or stop the Pomodoro timer using specific keyboard shortcuts. Additionally, it provides auditory and verbal feedback at the beginning and end of each work or break session. The add-on automatically manages the cycles of work and rest, including long breaks after every four completed work cycles.
+Once activated, the add-on allows users to start, pause, resume, or stop the Pomodoro timer using specific keyboard shortcuts. Additionally, it provides auditory and verbal feedback at the beginning and end of each work or break session. The add-on automatically manages the cycles of work and rest, including a long break after a set number of completed work cycles (four by default).
+
+### Settings
+In the NVDA menu, under Preferences, Settings, the Pomodoros manager category lets you configure:
+
+- Cycle duration (25 minutes by default).
+- Cycles before the long break (4 by default).
+- Short break duration (5 minutes by default).
+- Long break duration (15 minutes by default).
+
+The "Restore defaults" button brings these values back; they are saved when you press OK or Apply. If you change the settings while a Pomodoro is running, the current cycle or break is not affected: the new values apply from the next one.
+
+**Important:** to keep your settings after restarting NVDA, you need to save the NVDA configuration. Press NVDA+control+c, or enable "Save configuration on exit" in NVDA's General settings.
 
 ### Keyboard Shortcuts
 Keyboard shortcuts must be assigned from the Input Gestures option in NVDA's Preferences menu. The options can be found under the Pomodoro Manager category.
 
 ## Changelog
+### 2.0
+- New settings panel in the NVDA settings: cycle duration, cycles before the long break and break durations, with a button to restore the defaults.
+- Fixed: pausing and resuming during a break restarted the break.
+
 ### 1.18
 - Updated russian translate. Thanks, [PR #5](https://github.com/jpavonabian/Gestor-de-Pomodoros/pull/5)
 ### 1.17

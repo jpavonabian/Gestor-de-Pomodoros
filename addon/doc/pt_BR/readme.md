@@ -10,13 +10,29 @@ Este complemento é ideal para usuários que desejam melhorar a produtividade e 
 
 Uma vez ativado, o complemento permite iniciar, pausar, retomar ou parar o cronômetro Pomodoro usando atalhos de teclado específicos.  
 Além disso, fornece feedback auditivo e verbal no início e no final de cada sessão de trabalho ou descanso.  
-O complemento gerencia automaticamente os ciclos de trabalho e descanso, incluindo pausas longas após cada quatro ciclos de trabalho concluídos.
+O complemento gerencia automaticamente os ciclos de trabalho e descanso, incluindo uma pausa longa após um número definido de ciclos concluídos (quatro por padrão).
+
+### Configurações
+No menu do NVDA, em Preferências, Configurações, na categoria Gestor de Pomodoros, é possível configurar:
+
+- Duração do ciclo (25 minutos por padrão).
+- Ciclos antes do descanso longo (4 por padrão).
+- Duração do descanso curto (5 minutos por padrão).
+- Duração do descanso longo (15 minutos por padrão).
+
+O botão "Restaurar valores padrão" recupera esses valores; eles são salvos ao pressionar OK ou Aplicar. Se você alterar as configurações com um Pomodoro em andamento, o ciclo ou descanso atual não muda: os novos valores valem a partir do seguinte.
+
+**Importante:** para que as configurações sejam mantidas após reiniciar o NVDA, é necessário salvar a configuração do NVDA. Pressione NVDA+control+c ou ative a opção "Salvar configuração ao sair" nas configurações gerais do NVDA.
 
 ### Atalhos de Teclado
 Os atalhos de teclado devem ser atribuídos a partir da opção **Gestos de Entrada** no menu **Preferências** do NVDA.  
 As opções podem ser encontradas na categoria **Gerenciador de Pomodoros**.
 
 ## Registro de Alterações
+### 2.0
+- Novo painel nas configurações do NVDA: duração do ciclo, ciclos antes do descanso longo e duração dos descansos, com botão para restaurar os valores padrão.
+- Corrigido: pausar e retomar durante um descanso reiniciava o descanso.
+
 ### 1.16
 - Adicionada compatibilidade com a versão NVDA 2025.1.
 

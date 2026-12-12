@@ -16,18 +16,14 @@ import tones
 import globalVars
 from speech.priorities import SpeechPriority
 import wx
+from gui.settingsDialogs import NVDASettingsDialog
 
+from . import configuracion
 from .actualizadorRecursos import ActualizadorRecursos
+from .panelOpciones import PanelPomodoro
 
 addonHandler.initTranslation()
 
-#DURACION_POMODORO = 25
-#DURACION_DESCANSO = 5
-#DURACION_DESCANSO_LARGO = 10
-
-DURACION_POMODORO = 25 * 60
-DURACION_DESCANSO = 5 * 60
-DURACION_DESCANSO_LARGO = 15 * 60
 FRECUENCIA_TONO_INICIO = 400
 FRECUENCIA_TONO_DESCANSO = 600
 DURACION_TONO = 600
@@ -47,7 +43,8 @@ class PomodoroThread(Thread):
         self.in_break = False
         self.cycles_completed = 0
         self.long_break = False
-        self.remaining_time = DURACION_POMODORO
+        # Segundos que le quedan a la fase actual (ciclo o descanso) desde start_time.
+        self.remaining_time = configuracion.segundos("duracionCiclo")
 
     def run(self):
         while not self.stop_event.is_set():
@@ -58,32 +55,32 @@ class PomodoroThread(Thread):
     def check_time(self):
         current_time = time.monotonic()
         elapsed_time = current_time - self.start_time
-        if not self.in_break and elapsed_time >= self.remaining_time:
-            self.start_break()
-        elif self.in_break and elapsed_time >= self.remaining_break_time():
-            self.end_break()
-
-    def remaining_break_time(self):
-        return DURACION_DESCANSO_LARGO if self.long_break else DURACION_DESCANSO
+        if elapsed_time >= self.remaining_time:
+            if self.in_break:
+                self.end_break()
+            else:
+                self.start_break()
 
     def start_break(self):
         self.in_break = True
         self.start_time = time.monotonic()
         self.cycles_completed += 1
-        self.remaining_time = self.remaining_break_time()
-        if self.cycles_completed % 4 == 0:
-            self.long_break = True
+        self.long_break = self.cycles_completed >= configuracion.obtener("ciclosParaDescansoLargo")
+        if self.long_break:
+            # La cuenta vuelve a empezar, así un cambio de ajustes no la descuadra.
+            self.cycles_completed = 0
+            self.remaining_time = configuracion.segundos("duracionDescansoLargo")
             wx.CallAfter(ui.message, _("Ciclo completado. Iniciando descanso largo."), SpeechPriority.NOW)
             tones.beep(FRECUENCIA_TONO_DESCANSO, DURACION_TONO)
         else:
-            self.long_break = False
+            self.remaining_time = configuracion.segundos("duracionDescansoCorto")
             wx.CallAfter(ui.message, _("Ciclo completado. Iniciando descanso."), SpeechPriority.NOW)
             tones.beep(FRECUENCIA_TONO_DESCANSO, DURACION_TONO)
 
     def end_break(self):
         self.in_break = False
         self.start_time = time.monotonic()
-        self.remaining_time = DURACION_POMODORO
+        self.remaining_time = configuracion.segundos("duracionCiclo")
         if self.long_break:
             wx.CallAfter(ui.message, _("Descanso largo finalizado. Iniciando nuevo ciclo."), SpeechPriority.NOW)
             self.long_break = False
@@ -100,11 +97,10 @@ class PomodoroThread(Thread):
             return
         current_time = time.monotonic()
         elapsed_time = current_time - self.start_time
+        remaining_time = max(0, self.remaining_time - elapsed_time)
         if self.in_break:
-            remaining_time = self.remaining_break_time() - elapsed_time
             wx.CallAfter(ui.message, _("Descanso en progreso. Tiempo restante: {minutes} minutos y {seconds} segundos.").format(minutes=int(remaining_time // 60), seconds=int(remaining_time % 60)), SpeechPriority.NOW)
         else:
-            remaining_time = self.remaining_time - elapsed_time
             wx.CallAfter(ui.message, _("Ciclo en progreso. Tiempo restante: {minutes} minutos y {seconds} segundos.").format(minutes=int(remaining_time // 60), seconds=int(remaining_time % 60)), SpeechPriority.NOW)
 
     def stop(self):
@@ -131,6 +127,7 @@ def disableInSecureMode(decoratedCls):
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     def __init__(self):
         super(GlobalPlugin, self).__init__()
+        NVDASettingsDialog.categoryClasses.append(PanelPomodoro)
         self.pomodoro_thread = PomodoroThread()
         self.pomodoro_thread.start()
         self._actualizador = ActualizadorRecursos(
@@ -144,6 +141,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         )
 
     def terminate(self):
+        NVDASettingsDialog.categoryClasses.remove(PanelPomodoro)
         self._actualizador.detener()
         if self.pomodoro_thread.is_alive():
             self.pomodoro_thread.stop()
